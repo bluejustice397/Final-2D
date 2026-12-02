@@ -8,6 +8,9 @@ public class Player : MonoBehaviour
     [SerializeField] private GameController _gameController;
     // Add member variables to store references to this GameObject's 
     //      Rigidbody, Animator, and SpriteRenderer.
+    [SerializeField] private Rigidbody2D _rb;
+    [SerializeField] private Animator _anims;
+    [SerializeField] private SpriteRenderer _sr;
     [SerializeField] private float _speed;
     [SerializeField] private float _jump;
 
@@ -16,9 +19,110 @@ public class Player : MonoBehaviour
 
     // ------------------------------------------------------------------------
     // Add a built-in UNITY METHOD that runs EVERY FRAME.
-        // Detect input to move player left/right, jump, and kick
-        // Change character facing with SpriteRenderer.flipX value
-        // Set animation parameters 
+    // Detect input to move player left/right, jump, and kick
+    // Change character facing with SpriteRenderer.flipX value
+    // Set animation parameters 
+
+    private void Update()
+    {
+        _rb.linearVelocity = new Vector2(
+
+            Input.GetAxis("Horizontal") * _speed, _rb.linearVelocity.y
+            
+            
+            ); 
+
+      
+        if ((Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) && _isGrounded) 
+        {
+
+            
+
+            _isGrounded = false;
+
+            
+
+            _rb.linearVelocity = new Vector2(
+
+                _rb.linearVelocity.x, _jump
+
+
+                );
+
+
+
+            _anims.SetTrigger("Jumping");
+
+
+        }
+
+        if (Input.GetAxis("Horizontal") < 0 && !_facingLeft) 
+        {
+
+            _sr.flipX = true;
+            _facingLeft = true;
+        
+        
+        }
+
+        else if ((Input.GetAxis("Horizontal") > 0 && _facingLeft)) 
+        {
+
+            _sr.flipX = false;
+            _facingLeft = false;
+
+
+        }
+
+
+
+        _anims.SetBool("Walking", _rb.linearVelocityX != 0.0f);
+
+
+
+
+        if (Input.GetKeyDown(KeyCode.Space)) 
+        {
+
+
+            Kick();
+        
+        
+        }
+
+
+
+
+    }
+
+
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+
+        string tag = collision.gameObject.tag;
+
+        if (tag == ("Ground")) 
+        {
+
+
+
+            _isGrounded = true;
+        
+        
+        }
+
+
+
+
+    }
+
+    
+
+
+
+
+    
 
     // ------------------------------------------------------------------------
     private void Kick()
@@ -26,6 +130,28 @@ public class Player : MonoBehaviour
         // Set animation parameter.
 
         // Either activate left or right kick based on character facing
+
+
+
+        _anims.SetTrigger("Kicking");
+
+        if (_facingLeft == true) 
+        {
+
+            _kickLeft.SetActive(true);
+        
+        
+        }
+
+        else 
+        {
+
+            _kickRight.SetActive(true);
+        
+        
+        }
+
+
     }
 
     // ------------------------------------------------------------------------
