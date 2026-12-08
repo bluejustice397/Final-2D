@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,12 +10,19 @@ public class ChecklistItemUI : MonoBehaviour
 
     public GameObject _requiredItem;
 
+     
+
     // ------------------------------------------------------------------------
     public void SetItem (GameObject itemObject)
     {
         // Store the required itemObject in _requiredItem.
 
+        _requiredItem = itemObject;
+        Debug.Log("Item Set" + _requiredItem.name);
+
         // Change our item sprite to the itemObject's SpriteRenderer's sprite.
+
+        _itemImage.sprite = itemObject.GetComponent<SpriteRenderer>().sprite;
 
     }
 
@@ -22,6 +30,11 @@ public class ChecklistItemUI : MonoBehaviour
     public void FoundItem ()
     {
         // Change our checkbox sprite to the filled checkbox version.
+
+
+        _checkImage.sprite = _filledCheckSprite;
+
+
     }
 
 }
