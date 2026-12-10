@@ -76,7 +76,7 @@ public class Player : MonoBehaviour
 
 
 
-        _anims.SetBool("Walking", _rb.linearVelocityX != 0.0f);
+        _anims.SetBool("Walking", _rb.linearVelocity.x != 0.0f);
 
 
 
@@ -117,12 +117,26 @@ public class Player : MonoBehaviour
 
     }
 
-    
+
+    private void OnCollisionExit(Collision collision)
+    {
+        string tag = collision.gameObject.tag;
+
+        if (tag == ("Ground")) 
+        {
+
+            _isGrounded = false;
+        
+        
+        }
+    }
 
 
 
 
-    
+
+
+
 
     // ------------------------------------------------------------------------
     private void Kick()

@@ -21,6 +21,10 @@ public class GameController : MonoBehaviour
     private float _timeRemaining;
     private bool _runGame;
 
+    private int _uncommonMultiplied;
+    private int _rareMultiplied;
+    private int _finalScore;
+
     // ------------------------------------------------------------------------
     private void Start()
     {
@@ -78,8 +82,18 @@ public class GameController : MonoBehaviour
 
         // Calculate the player's total points.
 
+        _uncommonMultiplied = _uncommonPoints * 2;
+        _rareMultiplied = _rarePoints * 3;
+
+        _finalScore = _commonPoints + _uncommonMultiplied + _rareMultiplied;
+
+
+
+
+
 
         // Tell the GameOverUI.
+        _gameOverUI.Activate(_commonPoints, _uncommonPoints, _rarePoints, _finalScore);
     }
 
     // ------------------------------------------------------------------------

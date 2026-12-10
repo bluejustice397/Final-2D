@@ -5,7 +5,7 @@
 
 
 ### Milestone 2
-TODO.
+2. I had an issue with disabling the explosion vfx, where the animation would play infinitely instead of being destroyed. But the solution clicked instantly when I looked at the inspector. I noticed the (clone) text next to the explosion vfx object and realized that my the timedDestory script was attempting to destroy the parent explosionvfx object instead of the child (clone). So to correct the script I created a new private gameObject called _boomClone inside the Kickable class where the exlode() method was. Then inside of explode I set _boomclone = to the instantiated child object that is created when the method runs. This fixed the issue because, now instead of trying to disable the parent vfx object, it will disable the object set to _boomclone instead.
 
 ## Playtesting Reports
 ### Milestone 1
@@ -13,14 +13,14 @@ TODO.
 1. To David S R. "Everything appears to be working fine. The only bug I noticed is that the animations play really fast."
 
 #### Report 2
-1. To sam205 "I like the sprites you used for the level and the features seem to be working for the most part. But timer text doesn't stop zero, and the collision is a bit wonky. I've been able to clip through the walls and platforms. 
+2. To sam205 "I like the sprites you used for the level and the features seem to be working for the most part. But timer text doesn't stop zero, and the collision is a bit wonky. I've been able to clip through the walls and platforms. 
 
 ### Milestone 2
 #### Report 1
-TODO.
+1. To David S R. "All the features work mostly fine, but there's an occasional bug with the jump, where if you jump into a wall and then touch the ground you can't jump anymore.
 
 #### Report 2
-TODO.
+2. To Liu1X "I like the animations you used for the Cat and the sprites you used for the level. "I didn't encounter any bugs so, looks good."
 
 ## Open-Source Assets
 - [Interior sprites](https://rcpstd.itch.io/interior-tileset-asset-pack-16x16)

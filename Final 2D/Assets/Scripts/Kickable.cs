@@ -8,12 +8,15 @@ public enum rarity { common, uncommon, rare}
 public class Kickable : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D _rigidbody;
-   // [SerializeField] private GameObject _explosionVfxPrefab;
+    [SerializeField] private GameObject _explosionVfxPrefab;
+    private GameObject _boomClone;
     // Add a member variable to represent this item's rarity.
     public rarity _rarity;
 
     private bool _wasKicked;
     private GameController _gameController;
+    [SerializeField] private AudioClip _boomclip;
+    [SerializeField] AudioSource _audiosource;
 
 
     
@@ -23,12 +26,15 @@ public class Kickable : MonoBehaviour
     private void Start ()
     {
         _gameController = GameObject.FindAnyObjectByType<GameController>();
+        _audiosource = GetComponent<AudioSource>();
     }
 
     // ------------------------------------------------------------------------
     public void Kick(Vector3 force)
     {
         // Set the 'was kicked' flag.
+
+        if (_wasKicked) return;
 
         _wasKicked = true;
 
@@ -62,7 +68,11 @@ public class Kickable : MonoBehaviour
     {
         // Create the explosion VFX.
 
-       // Instantiate(_explosionVfxPrefab, transform.position, Quaternion.identity);
+        AudioSource.PlayClipAtPoint(_boomclip, transform.position, 1.0f);
+
+        
+
+        _boomClone = Instantiate(_explosionVfxPrefab, transform.position, Quaternion.identity);
 
         // Destroy this item.
 

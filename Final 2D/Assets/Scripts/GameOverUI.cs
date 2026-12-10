@@ -4,10 +4,13 @@ using UnityEngine;
 public class GameOverUI : MonoBehaviour
 {
     [SerializeField] private GameController _gameController;
-    //[SerializeField] private TMP_Text _commonpoints;
-    //[SerializeField] private TMP_Text _uncommonpoints;
-    //[SerializeField] private TMP_Text _rarepoints;
-    //[SerializeField] private TMP_Text _finalscore;
+    [SerializeField] private TMP_Text _commonpoints;
+    [SerializeField] private TMP_Text _commonmultiplier;
+    [SerializeField] private TMP_Text _uncommonpoints;
+    [SerializeField] private TMP_Text _uncommonmultiplier;
+    [SerializeField] private TMP_Text _rarepoints;
+    [SerializeField] private TMP_Text _raremultiplier;
+    [SerializeField] private TMP_Text _finalscore;
     // Add member variables to store references to the Text Components for the
     //      various points texts.
 
@@ -19,10 +22,13 @@ public class GameOverUI : MonoBehaviour
         gameObject.SetActive(true);
 
         // Update the points text with the final scores.
-       // _commonpoints.text = "Common" + commonPoints;
-        //_uncommonpoints.text = "Uncommon" + uncommonPoints;
-        //_rarepoints.text = "Rare" + rarePoints;
-        //_finalscore.text = "Final Score" + (commonPoints + (uncommonPoints * 2) + (rarePoints * 3));
+        _commonpoints.text = "Common: " + commonPoints;
+        _commonmultiplier.text = "x1";
+        _uncommonpoints.text = "Uncommon:" + uncommonPoints;
+        _uncommonmultiplier.text = "x2";
+        _rarepoints.text = "Rare: " + rarePoints;
+        _raremultiplier.text = "x3";
+        _finalscore.text = "Final Score: " + finalPoints;
 
     }
 
